@@ -1,12 +1,13 @@
 :root {
-  --bg: #f4f5f7;
+  --bg: #f3f5f9;
   --card: #ffffff;
-  --text: #1f2933;
-  --muted: #7b8794;
-  --border: #e4e7eb;
-  --accent: #3b82f6;
+  --text: #1f2937;
+  --muted: #8792a2;
+  --border: #e8ecf2;
+  --accent: #4f70e8;
+  --accent-hover: #3d5ed0;
   --danger: #ef4444;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
 
 * {
@@ -18,52 +19,67 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.6;
+  min-height: 100vh;
 }
 
 .app {
-  max-width: 34rem;
-  margin: 3rem auto;
-  padding: 0 1rem;
+  max-width: 680px;
+  margin: 5rem auto;
+  padding: 2rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
 }
 
 h1 {
-  font-size: 1.75rem;
-  margin: 0 0 1.25rem;
+  font-size: 2rem;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  margin: 0 0 1.75rem;
 }
 
-/* --- Add form --------------------------------------------------------------- */
+/* Add form */
 .add-todo {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
 }
 
 .add-todo input {
   flex: 1;
-  padding: 0.6rem 0.75rem;
+  min-width: 0;
+  padding: 0.85rem 1rem;
   font-size: 1rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--card);
+  border-radius: 10px;
+  background: #fafbfc;
   color: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .add-todo input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  box-shadow: 0 0 0 3px rgba(79, 112, 232, 0.12);
 }
 
 .add-todo button {
-  padding: 0.6rem 1.1rem;
-  font-size: 1rem;
-  font-weight: 600;
+  padding: 0.85rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 650;
   color: #fff;
   background: var(--accent);
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.add-todo button:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
 }
 
 .add-todo button:disabled {
@@ -71,39 +87,45 @@ h1 {
   cursor: not-allowed;
 }
 
-/* --- List ------------------------------------------------------------------- */
+/* Todo list */
 .todo-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .todo-item {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.7rem 0.85rem;
+  gap: 0.75rem;
+  padding: 1rem;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 12px;
   box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
 }
 
 .todo-main {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.75rem;
   flex: 1;
   cursor: pointer;
   min-width: 0;
 }
 
 .todo-main input[type='checkbox'] {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1.2rem;
+  height: 1.2rem;
   accent-color: var(--accent);
   cursor: pointer;
   flex-shrink: 0;
@@ -124,11 +146,12 @@ h1 {
   border: none;
   background: transparent;
   color: var(--muted);
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   line-height: 1;
-  padding: 0 0.35rem;
+  padding: 0.25rem 0.5rem;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
 }
 
 .delete:hover {
@@ -136,21 +159,38 @@ h1 {
   background: rgba(239, 68, 68, 0.1);
 }
 
-/* --- Misc ------------------------------------------------------------------- */
+/* Misc */
 .muted {
   color: var(--muted);
 }
 
 .empty {
   text-align: center;
-  padding: 2rem 0;
+  padding: 2.5rem 0;
+  color: var(--muted);
 }
 
 .error {
-  padding: 0.6rem 0.75rem;
+  padding: 0.75rem 1rem;
   margin-bottom: 1rem;
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid var(--danger);
-  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 10px;
   color: #b91c1c;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .app {
+    margin: 1.5rem 1rem;
+    padding: 1.25rem;
+  }
+
+  h1 {
+    font-size: 1.65rem;
+  }
+
+  .add-todo button {
+    padding: 0.75rem 1rem;
+  }
 }

@@ -84,6 +84,9 @@ export default function App() {
       ) : (
         <TodoList todos={todos} onToggle={handleToggle} onDelete={handleDelete} />
       )}
+      <footer>
+        <p>TaskTodo2 - Built with React</p>
+      </footer>
     </main>
   )
 }

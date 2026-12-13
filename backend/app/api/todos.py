@@ -20,6 +20,13 @@ def list_todos():
     todos = db.session.scalars(db.select(Todo).order_by(Todo.id)).all()
     return jsonify([t.to_dict() for t in todos]), 200
 
+@bp.get("/count")
+def count_todos():
+    """GET /api/todos/count -> 200, total number of todos."""
+    count = db.session.scalar(
+        db.select(db.func.count()).select_from(Todo)
+    )
+    return jsonify({"count": count}), 200
 
 @bp.post("")
 def create_todo():
